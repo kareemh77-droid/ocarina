@@ -1,6 +1,6 @@
 // Offline support. The page itself is fetched fresh when online (so updates show right away)
 // and falls back to the saved copy offline; icons and fonts come from the saved copy first.
-const CACHE = 'ocarina-v7';
+const CACHE = 'ocarina-v8';
 const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png'];
 
 self.addEventListener('install', e => {

@@ -5,6 +5,7 @@ Fingering shapes for a 12-hole alto C ocarina (drawn from a Night by Noble AC), 
 - Tap any note to see its hand shape and hear it
 - Practice songs with play-along: Mary Had a Little Lamb, Twinkle Twinkle, Ode to Joy
 - **My songs**: save as many songs as you like. Type note letters from any tutorial (e.g. `D E F# G A:2`), or pick a screenshot of letter notes and the app reads them for you (needs internet the first time)
+- **Import a MIDI file**: pick the melody part, and the app fits it to your ocarina's range and keeps each note's exact length, the rests and the tempo
 
 ## Install on your phone
 
