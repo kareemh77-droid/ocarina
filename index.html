@@ -149,7 +149,7 @@ details li{margin:6px 0}details ul{padding-left:18px;margin:8px 0 2px}
       <label for="myNotes" class="gl">Notes</label>
       <textarea id="myNotes" rows="3" placeholder="D E F# G A:2" autocapitalize="characters" autocomplete="off" spellcheck="false"></textarea>
       <p class="msg" id="myMsg" aria-live="polite"></p>
-      <details><summary>How to type notes</summary><p class="hint">Put spaces between notes. Plain letters are fine: the app picks the octave that keeps the tune smooth. C+ forces a high note, A- a low one. Sharp C# · flat Bb · hold longer G:2 · pause _</p></details>
+      <details><summary>How to type notes</summary><p class="hint">Put spaces between notes. Plain letters are fine: the app picks the octave that keeps the tune smooth. Add + for the higher one of two notes with the same letter (C+ is high C) or - for the lower one (C- is the low C). Sharp C# · flat Bb · hold longer G:2 · pause _</p></details>
     </div>
     <div id="player" hidden>
       <div class="ctl">
@@ -252,8 +252,8 @@ function parseMine(txt){
     const m=t.match(/^([A-Ga-g])([#♯b♭]?)([+\-]|[4-6])?(?::([\d.]+))?$/);
     if(!m){bad.push(t);continue}
     const semi=BASE[m[1].toUpperCase()]+(/[#♯]/.test(m[2])?1:/[b♭]/.test(m[2])?-1:0);
-    const oct=m[3]==='+'?[6]:m[3]==='-'?[4]:m[3]?[+m[3]]:[4,5,6];
-    const c=oct.map(o=>(o-4)*12+semi-9).filter(i=>i>=0&&i<=20);
+    const all=[4,5,6].map(o=>(o-4)*12+semi-9).filter(i=>i>=0&&i<=20);
+    const c=m[3]==='+'?all.slice(-1):m[3]==='-'?all.slice(0,1):m[3]?all.filter(i=>i===(+m[3]-4)*12+semi-9):all;
     if(!c.length){bad.push(t);continue}
     items.push({c,b:+m[4]||1});
   }
@@ -372,22 +372,31 @@ async function reader(){
   return tw;
 }
 function notesFromText(txt){
+  const LABEL=/^(phrase|line|part|verse|chorus|intro|outro|bar|measure|repeat|section|notes?|song)$/i;
+  const oct=(L,a,w)=>{const s=BASE[L.toUpperCase()]+(a==='#'?1:a==='b'?-1:0),os=[4,5,6].filter(o=>{const i=(o-4)*12+s-9;return i>=0&&i<=20});return os.length>1?(w==='low'?'-':'+'):''};
   const lines=[];let up=0,low=0;
   for(const raw of txt.replace(/♯/g,'#').replace(/♭/g,'b').replace(/[’‘`´]/g,"'").split(/\n/)){
-    const out=[];
-    for(let t of raw.replace(/[|,;:()\[\]{}"]/g,' ').split(/\s+/)){
-      t=t.replace(/^[.\-–—]+|[.\-–—]+$/g,'');
+    const out=[];let words=0,mark='';
+    const add=(L,a,o)=>{out.push(L+(a||'')+(o==='high'||o==='low'?oct(L,a,o):''));if(L===L.toUpperCase())up++;else low++};
+    for(let t of raw.replace(/[|,;:()\[\]{}"•·→>\/\\=~_\-–—‒−]/g,' ').split(/\s+/)){
+      t=t.replace(/^[.]+|[.]+$/g,'');
       if(!t)continue;
-      if(t==='#'&&out.length&&!out[out.length-1].includes('#')){out[out.length-1]=out[out.length-1].replace(/^([A-Ga-g])/,'$1#');continue}
-      let m=t.match(/^([A-Ga-g])(#|b)?('|\+|\*)?([4-6])?$/);
-      if(m){const n=m[1]+(m[2]||'')+(m[3]?'+':m[4]||'');out.push(n);if(m[1]===m[1].toUpperCase())up++;else low++;continue}
-      if(/^([A-G][#b]?['+*]?)+$/.test(t)&&t.length<=24){for(const x of t.match(/[A-G][#b]?['+*]?/g)){out.push(x.replace(/['*]/,'+'));up++}}
+      if(/^(low|lower)$/i.test(t)){mark='low';continue}
+      if(/^(high|higher|hi)$/i.test(t)){mark='high';continue}
+      if(t==='#'&&out.length&&!/#/.test(out[out.length-1])){out[out.length-1]=out[out.length-1].replace(/^([A-Ga-g])/,'$1#');continue}
+      const m=t.match(/^([A-Ga-g])(#|b)?('|\+|\*)?$/);
+      if(m){add(m[1],m[2],m[3]?'high':mark);mark='';continue}
+      if(/^([A-G][#b]?['+*]?)+$/.test(t)&&t.length<=24){for(const x of t.match(/[A-G][#b]?['+*]?/g)){const q=x.match(/^([A-G])([#b])?(.)?$/);add(q[1],q[2],q[3]?'high':mark);mark=''}continue}
+      if(/^[A-Za-z']{2,}$/.test(t)&&!LABEL.test(t))words++;
+      mark='';
     }
-    if(out.length)lines.push(out);
+    lines.push({out,words,raw});
   }
-  const keep=n=>!(up>=low&&/^[a-g]/.test(n));
-  const fin=lines.map(l=>l.filter(keep).map(n=>n.charAt(0).toUpperCase()+n.slice(1))).filter(l=>l.length);
-  return{text:fin.map(l=>l.join(' ')).join('\n'),count:fin.reduce((a,l)=>a+l.length,0)};
+  const lowerOk=low>up;
+  const fin=lines.map(({out,words})=>{const n=out.filter(x=>lowerOk||!/^[a-g]/.test(x)).map(x=>x.charAt(0).toUpperCase()+x.slice(1));return n.length&&(words===0||(n.length>=2&&n.length*3>=words))?n:[]}).filter(l=>l.length);
+  const first=lines.findIndex(l=>l.out.length>=2),tl=lines.slice(0,first<0?0:first).find(l=>l.words>=2&&l.out.length<2);
+  const title=tl?tl.raw.replace(/[^\w'()# &-]+/g,' ').replace(/\s+/g,' ').trim().slice(0,40):'';
+  return{text:fin.map(l=>l.join(' ')).join('\n'),count:fin.reduce((a,l)=>a+l.length,0),title};
 }
 function drawCrop(){
   if(!img)return;
@@ -425,12 +434,12 @@ $('shRead').addEventListener('click',async()=>{
   shMsg('Getting the reader ready…');
   try{
     const w=await reader(),res=await w.recognize(cv),out=notesFromText(res.data.text||'');
-    if(out.count){shMsg('Found '+out.count+' note'+(out.count>1?'s':'')+'.');$('shText').value=out.text;$('shOut').hidden=false;$('shOut').scrollIntoView({block:'nearest'})}
+    if(out.count){$('shText').dataset.title=out.title;shMsg('Found '+out.count+' note'+(out.count>1?'s':'')+'.');$('shText').value=out.text;$('shOut').hidden=false;$('shOut').scrollIntoView({block:'nearest'})}
     else shMsg("Couldn't find any note letters. Try a tighter box around just the letters.");
   }catch(e){shMsg("The screenshot reader couldn't start. It needs internet the first time you use it, and it only works in the installed app (not inside the Claude preview).")}
   busy=false;$('shRead').disabled=false;
 });
-$('shUse').addEventListener('click',()=>{const t=$('shText').value.trim();if(!t)return;addSong('Screenshot song '+(mine.length+1),t);closeSheet();$('myName').select()});
+$('shUse').addEventListener('click',()=>{const t=$('shText').value.trim();if(!t)return;addSong($('shText').dataset.title||'Screenshot song '+(mine.length+1),t);closeSheet();$('myName').select()});
 $('shAdd').addEventListener('click',()=>{const t=$('shText').value.trim();if(!t)return;const v=$('myNotes').value.trim();$('myNotes').value=(v?v+'\n':'')+t;updMine();closeSheet()});
 $('shClose').addEventListener('click',closeSheet);
 $('sheet').addEventListener('click',e=>{if(e.target===$('sheet'))closeSheet()});
