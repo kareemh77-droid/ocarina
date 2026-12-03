@@ -1,5 +1,6 @@
-// Keeps the app working offline: serve the saved copy first, refresh it in the background.
-const CACHE = 'ocarina-v1';
+// Offline support. The page itself is fetched fresh when online (so updates show right away)
+// and falls back to the saved copy offline; icons and fonts come from the saved copy first.
+const CACHE = 'ocarina-v2';
 const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png'];
 
 self.addEventListener('install', e => {
@@ -14,17 +15,24 @@ self.addEventListener('activate', e => {
   );
 });
 
+function save(req, res) {
+  if (res.ok || res.type === 'opaque') {
+    const copy = res.clone();
+    caches.open(CACHE).then(c => c.put(req, copy));
+  }
+  return res;
+}
+
 self.addEventListener('fetch', e => {
-  if (e.request.method !== 'GET') return;
+  const req = e.request;
+  if (req.method !== 'GET') return;
+  if (req.mode === 'navigate') {
+    e.respondWith(fetch(req).then(res => save(req, res)).catch(() => caches.match(req).then(r => r || caches.match('index.html'))));
+    return;
+  }
   e.respondWith(
-    caches.match(e.request).then(saved => {
-      const fresh = fetch(e.request).then(res => {
-        if (res.ok || res.type === 'opaque') {
-          const copy = res.clone();
-          caches.open(CACHE).then(c => c.put(e.request, copy));
-        }
-        return res;
-      }).catch(() => saved);
+    caches.match(req).then(saved => {
+      const fresh = fetch(req).then(res => save(req, res)).catch(() => saved);
       return saved || fresh;
     })
   );
