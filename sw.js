@@ -1,6 +1,6 @@
 // Offline support. The page itself is fetched fresh when online (so updates show right away)
 // and falls back to the saved copy offline; icons and fonts come from the saved copy first.
-const CACHE = 'ocarina-v3';
+const CACHE = 'ocarina-v5';
 const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png'];
 
 self.addEventListener('install', e => {
@@ -27,7 +27,8 @@ self.addEventListener('fetch', e => {
   const req = e.request;
   if (req.method !== 'GET') return;
   if (req.mode === 'navigate') {
-    e.respondWith(fetch(req).then(res => save(req, res)).catch(() => caches.match(req).then(r => r || caches.match('index.html'))));
+    // 'no-cache' makes the phone ask GitHub for the newest page every time instead of reusing a copy for 10 minutes
+    e.respondWith(fetch(req.url, { cache: 'no-cache', credentials: 'same-origin' }).then(res => save(req, res)).catch(() => caches.match(req).then(r => r || caches.match('index.html'))));
     return;
   }
   e.respondWith(
