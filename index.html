@@ -206,7 +206,7 @@ details li{margin:6px 0}details ul{padding-left:18px;margin:6px 0 2px;font-size:
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="slateg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#68737f"/><stop offset=".55" stop-color="#4d5662"/><stop offset="1" stop-color="#3a424d"/></linearGradient><path id="ob" d="M245.8 18.8C245.5 16.6 244.6 15.8 243.7 15.1C242.8 14.3 244.7 13.2 240.5 14.2C236.3 15.2 225.7 19.3 218.7 21.2C211.7 23.2 207.4 24.8 198.6 26.1C189.9 27.4 179.3 28.7 166.1 29.0C152.9 29.3 134.6 28.7 119.5 27.9C104.3 27.1 84.9 25.2 75.4 24.2C65.9 23.3 67.6 22.5 62.3 22.3C57.0 22.1 47.7 22.7 43.5 23.1C39.2 23.5 39.7 23.6 36.8 24.7C33.9 25.9 30.0 27.0 26.2 29.8C22.5 32.5 17.0 37.6 14.2 41.3C11.3 45.0 10.0 48.1 8.9 52.0C7.9 55.8 8.1 61.2 8.1 64.4C8.1 67.5 8.2 68.2 9.1 70.8C9.9 73.5 11.4 77.5 13.0 80.4C14.6 83.3 16.0 85.4 18.6 88.3C21.2 91.1 24.9 94.7 28.6 97.7C32.3 100.7 38.5 102.9 40.8 106.1C43.0 109.2 41.3 113.8 42.1 116.4C42.8 119.1 43.7 120.3 45.2 121.8C46.6 123.3 47.9 124.5 50.7 125.4C53.5 126.4 59.6 126.7 61.8 127.2C64.0 127.7 63.6 127.6 64.0 128.5C64.5 129.3 64.7 128.7 64.7 132.2C64.7 135.7 63.9 145.6 64.2 149.3C64.5 153.0 65.4 153.1 66.3 154.2C67.3 155.4 68.2 155.9 69.8 156.4C71.4 157.0 71.8 157.3 75.9 157.6C80.1 157.8 90.9 158.3 94.7 158.0C98.5 157.8 97.5 157.0 98.6 156.1C99.6 155.3 100.1 156.4 101.1 152.7C102.0 149.1 102.9 139.4 104.2 134.3C105.5 129.2 107.2 125.9 109.0 122.4C110.8 118.8 112.5 116.1 115.1 113.1C117.7 110.0 119.2 107.8 124.4 104.3C129.6 100.7 139.6 95.4 146.2 92.0C152.9 88.6 150.2 89.1 164.3 83.7C178.4 78.3 219.1 64.0 230.7 59.6C242.4 55.3 233.0 59.0 234.3 57.6C235.7 56.1 237.2 54.2 238.7 51.2C240.2 48.2 242.1 43.3 243.3 39.5C244.5 35.7 245.3 31.8 245.7 28.4C246.2 25.0 246.2 21.0 245.8 18.8Z"/><clipPath id="obc"><use href="#ob"/></clipPath></defs></svg>
 <div class="app nobig" id="app">
-  <header class="top"><svg class="logo" viewBox="0 0 254 162" aria-hidden="true"><use href="#ob" fill="url(#slateg)" stroke="#8b97a7" stroke-width="5"/><circle cx="29.4" cy="72.8" r="10" fill="var(--nC)"/><circle cx="59" cy="72.3" r="12" fill="var(--nD)"/><circle cx="88" cy="64.5" r="11" fill="var(--nE)"/><circle cx="110.9" cy="46.9" r="11.5" fill="var(--nF)"/><circle cx="119.8" cy="86.3" r="10" fill="var(--nG)"/><circle cx="144.5" cy="67.7" r="10" fill="var(--nA)"/><circle cx="172.5" cy="60.9" r="10" fill="var(--nB)"/></svg><h1 class="wm">Ocarina <span>Hand Shapes</span></h1><span class="ver" title="App version">v14</span></header>
+  <header class="top"><svg class="logo" viewBox="0 0 254 162" aria-hidden="true"><use href="#ob" fill="url(#slateg)" stroke="#8b97a7" stroke-width="5"/><circle cx="29.4" cy="72.8" r="10" fill="var(--nC)"/><circle cx="59" cy="72.3" r="12" fill="var(--nD)"/><circle cx="88" cy="64.5" r="11" fill="var(--nE)"/><circle cx="110.9" cy="46.9" r="11.5" fill="var(--nF)"/><circle cx="119.8" cy="86.3" r="10" fill="var(--nG)"/><circle cx="144.5" cy="67.7" r="10" fill="var(--nA)"/><circle cx="172.5" cy="60.9" r="10" fill="var(--nB)"/></svg><h1 class="wm">Ocarina <span>Hand Shapes</span></h1><span class="ver" title="App version">v15</span></header>
 
   <section class="stage card" id="stage">
     <div class="srow">
@@ -444,7 +444,13 @@ function tone(f,t0,dur){
 const SONGS=[
  {t:'Mary Had a Little Lamb',bpm:100,ts:'4/4',s:'E5 D5 C5 D5 E5 E5 E5:2 D5 D5 D5:2 E5 G5 G5:2 E5 D5 C5 D5 E5 E5 E5 E5 D5 D5 E5 D5 C5:4'},
  {t:'Twinkle, Twinkle',bpm:100,ts:'4/4',s:'C5 C5 G5 G5 A5 A5 G5:2 F5 F5 E5 E5 D5 D5 C5:2 G5 G5 F5 F5 E5 E5 D5:2 G5 G5 F5 F5 E5 E5 D5:2 C5 C5 G5 G5 A5 A5 G5:2 F5 F5 E5 E5 D5 D5 C5:2'},
- {t:'Ode to Joy',bpm:100,ts:'4/4',s:'B5 B5 C6 D6 D6 C6 B5 A5 G5 G5 A5 B5 B5:1.5 A5:.5 A5:2 B5 B5 C6 D6 D6 C6 B5 A5 G5 G5 A5 B5 A5:1.5 G5:.5 G5:2 A5 A5 B5 G5 A5 B5:.5 C6:.5 B5 G5 A5 B5:.5 C6:.5 B5 A5 G5 A5 D5:2 B5 B5 C6 D6 D6 C6 B5 A5 G5 G5 A5 B5 A5:1.5 G5:.5 G5:2'}
+ {t:'Ode to Joy',bpm:100,ts:'4/4',s:'B5 B5 C6 D6 D6 C6 B5 A5 G5 G5 A5 B5 B5:1.5 A5:.5 A5:2 B5 B5 C6 D6 D6 C6 B5 A5 G5 G5 A5 B5 A5:1.5 G5:.5 G5:2 A5 A5 B5 G5 A5 B5:.5 C6:.5 B5 G5 A5 B5:.5 C6:.5 B5 A5 G5 A5 D5:2 B5 B5 C6 D6 D6 C6 B5 A5 G5 G5 A5 B5 A5:1.5 G5:.5 G5:2'},
+ {t:'Amazing Grace',bpm:80,ts:'3/4',s:'_:2 D5 G5:2 B5:0.5 G5:0.5 B5:2 A5 G5:2 E5 D5:2 D5 G5:2 B5:0.5 G5:0.5 B5:2 A5 D6:5 B5 D6:2 B5:0.5 G5:0.5 B5:2 A5 G5:2 E5 D5:2 D5 G5:2 B5:0.5 G5:0.5 B5:2 A5 G5:5'},
+ {g:'Christmas',t:'Jingle Bells',bpm:150,ts:'4/4',s:'E5 E5 E5:2 E5 E5 E5:2 E5 G5 C5:1.5 D5:0.5 E5:4 F5 F5 F5:1.5 F5:0.5 F5 E5 E5 E5:0.5 E5:0.5 E5 D5 D5 E5 D5:2 G5:2 E5 E5 E5:2 E5 E5 E5:2 E5 G5 C5:1.5 D5:0.5 E5:4 F5 F5 F5 F5 F5 E5 E5 E5:0.5 E5:0.5 G5 G5 F5 D5 C5:4'},
+ {g:'Christmas',t:'Silent Night',bpm:76,ts:'6/8',s:'G5:0.75 A5:0.25 G5:0.5 E5:1.5 G5:0.75 A5:0.25 G5:0.5 E5:1.5 D6 D6:0.5 B5:1.5 C6 C6:0.5 G5:1.5 A5 A5:0.5 C6:0.75 B5:0.25 A5:0.5 G5:0.75 A5:0.25 G5:0.5 E5:1.5 A5 A5:0.5 C6:0.75 B5:0.25 A5:0.5 G5:0.75 A5:0.25 G5:0.5 E5:1.5 D6 D6:0.5 F6:0.75 D6:0.25 B5:0.5 C6:1.5 E6:1.5 C6:0.75 G5:0.25 E5:0.5 G5:0.75 F5:0.25 D5:0.5 C5:3'},
+ {g:'Christmas',t:'Joy to the World',bpm:96,ts:'2/4',s:'C6 B5:0.75 A5:0.25 G5:1.5 F5:0.5 E5 D5 C5:1.5 G5:0.5 A5:1.5 A5:0.5 B5:1.5 B5:0.5 C6:3.5 C6:0.5 C6:0.5 B5:0.5 A5:0.5 G5:0.5 G5:0.75 F5:0.25 E5:0.5 C6:0.5 C6:0.5 B5:0.5 A5:0.5 G5:0.5 G5:0.75 F5:0.25 E5:0.5 E5:0.5 E5:0.5 E5:0.5 E5:0.5 E5:0.25 F5:0.25 G5:1.5 F5:0.25 E5:0.25 D5:0.5 D5:0.5 D5:0.5 D5:0.25 E5:0.25 F5:1.5 E5:0.25 D5:0.25 C5:0.5 C6 A5:0.5 G5:0.75 F5:0.25 E5:0.5 F5:0.5 E5 D5 C5:2'},
+ {g:'Christmas',t:'We Wish You a Merry Christmas',bpm:120,ts:'3/4',s:'_:2 D5 G5 G5:0.5 A5:0.5 G5:0.5 F♯5:0.5 E5 E5 E5 A5 A5:0.5 B5:0.5 A5:0.5 G5:0.5 F♯5 D5 D5 B5 B5:0.5 C6:0.5 B5:0.5 A5:0.5 G5 E5 D5:0.5 D5:0.5 E5 A5 F♯5 G5:2 D5 G5 G5 G5 F♯5:2 F♯5 G5 F♯5 E5 D5:2 A5 B5 A5 G5 D6 D5 D5:0.5 D5:0.5 E5 A5 F♯5 G5:3'},
+ {g:'Christmas',t:'Deck the Halls',bpm:120,ts:'4/4',s:'G5:1.5 F5:0.5 E5 D5 C5 D5 E5 C5 D5:0.5 E5:0.5 F5:0.5 D5:0.5 E5:1.5 D5:0.5 C5 B4 C5:2 G5:1.5 F5:0.5 E5 D5 C5 D5 E5 C5 D5:0.5 E5:0.5 F5:0.5 D5:0.5 E5:1.5 D5:0.5 C5 B4 C5:2 D5:1.5 E5:0.5 F5 D5 E5:1.5 F5:0.5 G5 D5 E5:0.5 F♯5:0.5 G5 A5:0.5 B5:0.5 C6 B5 A5 G5:2 G5:1.5 F5:0.5 E5 D5 C5 D5 E5 C5 A5:0.5 A5:0.5 A5:0.5 A5:0.5 G5:1.5 F5:0.5 E5 D5 C5:2'}
 ];
 const BASE={C:0,D:2,E:4,F:5,G:7,A:9,B:11};
 const beats=s=>{if(!s)return 1;const[a,b]=s.split('/');const v=b?+a/+b:+a;return v>0&&isFinite(v)?v:1};
@@ -526,8 +532,8 @@ function score(){
 function level(s){
   s=s||seq;const ns=s.filter(x=>x.n);if(!ns.length)return'';
   const ix=ns.map(x=>x.n.i),span=Math.max(...ix)-Math.min(...ix),sh=ns.filter(x=>x.n.n.includes('♯')).length/ns.length,quick=ns.filter(x=>x.b<1-1e-6).length/ns.length;
-  const v=span/3+(sh>0?2:0)+sh*10+quick*6+(Math.max(...ix)>=15?1:0)+(Math.min(...ix)<3?2:0);
-  return v<5?'easy':v<8?'medium':'hard';
+  const v=span/4+(sh>0?1.5:0)+sh*8+quick*4+(Math.max(...ix)>=15?.5:0)+(Math.min(...ix)<3?2:0);
+  return v<4.5?'easy':v<7.5?'medium':'hard';
 }
 const lvlHTML=lv=>lv?`<span class="lv ${lv}">${lv[0].toUpperCase()+lv.slice(1)}</span>`:'';
 // the melody's shape: each note a short bar, higher pitch sits higher, width = length
@@ -905,7 +911,7 @@ $('eDn').addEventListener('click',()=>shiftAll(-1));$('eUp').addEventListener('c
 $('eUndo').addEventListener('click',()=>{if(!undo.length)return;const s=curMy();s.text=undo.pop();$('myNotes').value=s.text;mySave();const p0=pos;setSeq(parseMine(s.text).seq);showSeq(p0,true)});
 let clrT;
 $('eClear').addEventListener('click',()=>{const b=$('eClear');if(!b.dataset.arm){b.dataset.arm='1';b.textContent='Tap again';clearTimeout(clrT);clrT=setTimeout(()=>{b.dataset.arm='';b.textContent='Clear'},3000);return}b.dataset.arm='';b.textContent='Clear';commit([],0)});
-$('sCopy').addEventListener('click',()=>{const S=SONGS[song],it=S.s.split(' ').map(x=>{const[s,b]=x.split(':');return{i:BY[s].i,b:b?+b:1}});const bb=(()=>{const[n,d]=(S.ts||'4/4').split('/').map(Number);return n*4/d})();undo=[];addSong(S.t+' (my copy)',itemsToText(it,bb),S.bpm,S.ts);setMode('mine')});
+$('sCopy').addEventListener('click',()=>{const S=SONGS[song],it=S.s.split(' ').map(x=>{const[s,b]=x.split(':');return BY[s]?{i:BY[s].i,b:b?+b:1}:{rest:1,b:b?+b:1}});const bb=(()=>{const[n,d]=(S.ts||'4/4').split('/').map(Number);return n*4/d})();undo=[];addSong(S.t+' (my copy)',itemsToText(it,bb),S.bpm,S.ts);setMode('mine')});
 lensUI();
 let sx=0,sy=0;
 $('stage').addEventListener('touchstart',e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
@@ -947,7 +953,9 @@ function openBook(){
   const cur=mode==='songs'?'b'+song:mode==='mine'?'m'+myId:'';
   const row=(attr,title,s,on)=>`<button class="bk" ${attr} aria-current="${on}"><b>${esc(title)}</b>${lvlHTML(level(s))}${s.some(x=>x.n)?`<span class="print">${printSVG(s,false)}</span>`:''}</button>`;
   const mrow=s=>`<div class="bkrow">${row(`data-m="${esc(s.id)}"`,s.name||'Untitled',parseMine(s.text||'').seq,cur==='m'+s.id)}<button class="bkdel" data-del="${esc(s.id)}" aria-label="Delete ${esc(s.name||'Untitled')}"><svg class="ic" viewBox="0 0 24 24"><path d="M4 7h16"/><path d="M10 11v6M14 11v6"/><path d="M6 7l1 13h10l1-13"/><path d="M9 7V4h6v3"/></svg></button></div>`;
-  $('bkList').innerHTML='<h3 class="h3">Practice songs</h3>'+SONGS.map((S,k)=>row(`data-b="${k}"`,S.t,S.s.split(' ').map(x=>{const[s,b]=x.split(':');return{n:BY[s],b:b?+b:1}}),cur==='b'+k)).join('')
+  const brow=k=>{const S=SONGS[k];return row(`data-b="${k}"`,S.t,S.s.split(' ').map(x=>{const[s,b]=x.split(':');return{n:BY[s],b:b?+b:1}}),cur==='b'+k)};
+  const grp=g=>SONGS.map((S,k)=>(S.g||'')===g?brow(k):'').join('');
+  $('bkList').innerHTML='<h3 class="h3">Practice songs</h3>'+grp('')+'<h3 class="h3">Christmas</h3>'+grp('Christmas')
     +'<h3 class="h3">My songs</h3>'+mine.map(mrow).join('');
   $('book').hidden=false;
 }
