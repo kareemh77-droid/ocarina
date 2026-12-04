@@ -72,7 +72,17 @@ button:disabled{opacity:.4;cursor:default}
 .mini .bd{stroke-width:4}.mini .ho{stroke-width:3.5}
 /* song header */
 .crow{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.crow .icon{margin-left:auto}
+.crr{margin-left:auto;display:flex;gap:8px}
+.del{color:#ff8787}
+.bkrow{display:flex;gap:6px;align-items:stretch;margin-bottom:6px}
+.bkrow .bk{flex:1;margin:0}
+.bkdel{flex:none;width:50px;padding:0;border-radius:14px;background:var(--card2);color:#ff8787;display:grid;place-items:center}
+.sheet.cf{place-items:center;z-index:20}
+.shbox.cfbox{width:min(400px,calc(100% - 32px));border-radius:20px;padding:18px 18px 16px}
+.cfbox h2{margin:0 0 6px;font:600 21px/1.2 Fredoka,sans-serif}
+.cfbox p{margin:0;color:var(--mut)}
+.cfbox .ctl{justify-content:flex-end;margin-top:16px}
+.dangerf{background:#e03131;border-color:#e03131;color:#fff}
 .gearpop{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
 .tog{display:flex;align-items:center;justify-content:space-between;gap:8px;font-weight:700}
 .tog b{color:var(--mut);font-weight:800}
@@ -196,7 +206,7 @@ details li{margin:6px 0}details ul{padding-left:18px;margin:6px 0 2px;font-size:
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="slateg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#68737f"/><stop offset=".55" stop-color="#4d5662"/><stop offset="1" stop-color="#3a424d"/></linearGradient><path id="ob" d="M245.8 18.8C245.5 16.6 244.6 15.8 243.7 15.1C242.8 14.3 244.7 13.2 240.5 14.2C236.3 15.2 225.7 19.3 218.7 21.2C211.7 23.2 207.4 24.8 198.6 26.1C189.9 27.4 179.3 28.7 166.1 29.0C152.9 29.3 134.6 28.7 119.5 27.9C104.3 27.1 84.9 25.2 75.4 24.2C65.9 23.3 67.6 22.5 62.3 22.3C57.0 22.1 47.7 22.7 43.5 23.1C39.2 23.5 39.7 23.6 36.8 24.7C33.9 25.9 30.0 27.0 26.2 29.8C22.5 32.5 17.0 37.6 14.2 41.3C11.3 45.0 10.0 48.1 8.9 52.0C7.9 55.8 8.1 61.2 8.1 64.4C8.1 67.5 8.2 68.2 9.1 70.8C9.9 73.5 11.4 77.5 13.0 80.4C14.6 83.3 16.0 85.4 18.6 88.3C21.2 91.1 24.9 94.7 28.6 97.7C32.3 100.7 38.5 102.9 40.8 106.1C43.0 109.2 41.3 113.8 42.1 116.4C42.8 119.1 43.7 120.3 45.2 121.8C46.6 123.3 47.9 124.5 50.7 125.4C53.5 126.4 59.6 126.7 61.8 127.2C64.0 127.7 63.6 127.6 64.0 128.5C64.5 129.3 64.7 128.7 64.7 132.2C64.7 135.7 63.9 145.6 64.2 149.3C64.5 153.0 65.4 153.1 66.3 154.2C67.3 155.4 68.2 155.9 69.8 156.4C71.4 157.0 71.8 157.3 75.9 157.6C80.1 157.8 90.9 158.3 94.7 158.0C98.5 157.8 97.5 157.0 98.6 156.1C99.6 155.3 100.1 156.4 101.1 152.7C102.0 149.1 102.9 139.4 104.2 134.3C105.5 129.2 107.2 125.9 109.0 122.4C110.8 118.8 112.5 116.1 115.1 113.1C117.7 110.0 119.2 107.8 124.4 104.3C129.6 100.7 139.6 95.4 146.2 92.0C152.9 88.6 150.2 89.1 164.3 83.7C178.4 78.3 219.1 64.0 230.7 59.6C242.4 55.3 233.0 59.0 234.3 57.6C235.7 56.1 237.2 54.2 238.7 51.2C240.2 48.2 242.1 43.3 243.3 39.5C244.5 35.7 245.3 31.8 245.7 28.4C246.2 25.0 246.2 21.0 245.8 18.8Z"/><clipPath id="obc"><use href="#ob"/></clipPath></defs></svg>
 <div class="app nobig" id="app">
-  <header class="top"><svg class="logo" viewBox="0 0 254 162" aria-hidden="true"><use href="#ob" fill="url(#slateg)" stroke="#8b97a7" stroke-width="5"/><circle cx="29.4" cy="72.8" r="10" fill="var(--nC)"/><circle cx="59" cy="72.3" r="12" fill="var(--nD)"/><circle cx="88" cy="64.5" r="11" fill="var(--nE)"/><circle cx="110.9" cy="46.9" r="11.5" fill="var(--nF)"/><circle cx="119.8" cy="86.3" r="10" fill="var(--nG)"/><circle cx="144.5" cy="67.7" r="10" fill="var(--nA)"/><circle cx="172.5" cy="60.9" r="10" fill="var(--nB)"/></svg><h1 class="wm">Ocarina <span>Hand Shapes</span></h1><span class="ver" title="App version">v13</span></header>
+  <header class="top"><svg class="logo" viewBox="0 0 254 162" aria-hidden="true"><use href="#ob" fill="url(#slateg)" stroke="#8b97a7" stroke-width="5"/><circle cx="29.4" cy="72.8" r="10" fill="var(--nC)"/><circle cx="59" cy="72.3" r="12" fill="var(--nD)"/><circle cx="88" cy="64.5" r="11" fill="var(--nE)"/><circle cx="110.9" cy="46.9" r="11.5" fill="var(--nF)"/><circle cx="119.8" cy="86.3" r="10" fill="var(--nG)"/><circle cx="144.5" cy="67.7" r="10" fill="var(--nA)"/><circle cx="172.5" cy="60.9" r="10" fill="var(--nB)"/></svg><h1 class="wm">Ocarina <span>Hand Shapes</span></h1><span class="ver" title="App version">v14</span></header>
 
   <section class="stage card" id="stage">
     <div class="srow">
@@ -241,7 +251,8 @@ details li{margin:6px 0}details ul{padding-left:18px;margin:6px 0 2px;font-size:
           <button class="btn" id="bookBtn"><svg class="ic" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13"/><circle cx="3.5" cy="6" r="1"/><circle cx="3.5" cy="12" r="1"/><circle cx="3.5" cy="18" r="1"/></svg>All songs</button>
           <button class="btn pri" id="listen"><svg class="ic" viewBox="0 0 24 24" style="fill:currentColor;stroke:none"><path d="M8 5.5v13l10.5-6.5z"/></svg><span>Listen</span></button>
           <button class="btn" id="sCopy" hidden>Edit a copy</button>
-          <button class="btn icon" id="gear" aria-label="Practice settings" aria-expanded="false"><svg class="ic" viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg></button>
+          <span class="crr"><button class="btn icon del" id="sDel" aria-label="Delete this song" hidden><svg class="ic" viewBox="0 0 24 24"><path d="M4 7h16"/><path d="M10 11v6M14 11v6"/><path d="M6 7l1 13h10l1-13"/><path d="M9 7V4h6v3"/></svg></button>
+          <button class="btn icon" id="gear" aria-label="Practice settings" aria-expanded="false"><svg class="ic" viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg></button></span>
         </div>
         <div class="gearpop" id="gearPop" hidden>
           <button class="tog" id="cntT" aria-pressed="false">Count-in <b>Off</b></button>
@@ -312,6 +323,14 @@ details li{margin:6px 0}details ul{padding-left:18px;margin:6px 0 2px;font-size:
     <button role="tab" data-t="songs" aria-selected="false"><svg viewBox="0 0 24 24"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg>Songs</button>
     <button role="tab" data-t="mine" aria-selected="false"><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg>My songs</button>
   </nav>
+</div>
+
+<div class="sheet cf" id="cfm" hidden role="alertdialog" aria-modal="true" aria-labelledby="cfTitle" aria-describedby="cfText">
+  <div class="cfbox shbox">
+    <h2 id="cfTitle">Delete this song?</h2>
+    <p id="cfText"></p>
+    <div class="ctl"><button id="cfNo">Cancel</button><button class="dangerf" id="cfYes">Delete</button></div>
+  </div>
 </div>
 
 <div class="sheet" id="book" hidden role="dialog" aria-modal="true" aria-labelledby="bkTitle">
@@ -557,7 +576,7 @@ function clock(k){$('clock').textContent=seq.length?(k==null?'':mmss(seq.slice(0
 function showBpm(){$('bpmShow').textContent=bpm+' BPM · '+ts;clock()}
 function myShow(){myOpts();const s=curMy();bpm=s.bpm||100;ts=s.ts||'4/4';$('myTs').value=ts;$('myBpm').value=bpm;showBpm();$('myName').value=s.name;$('myNotes').value=s.text;disarm();updMine()}
 function addSong(name,text,b,t){const s={id:'s'+Date.now().toString(36),name,text,bpm:b||100,ts:t||'4/4'};mine.push(s);myId=s.id;mySave();myShow()}
-function disarm(){const b=$('myDel');b.dataset.arm='';b.textContent='Delete this song'}
+function disarm(){}
 function updMine(){
   const s=curMy();s.text=$('myNotes').value;mySave();const v=s.text;
   const r=parseMine(v),c=r.seq.filter(x=>x.n).length;
@@ -567,7 +586,7 @@ function updMine(){
 function setMode(m){
   stop();mode=m;store.set('oc-tab',m);
   document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.t===m)));
-  $('pNotes').hidden=m!=='notes';$('pMine').hidden=m!=='mine';$('player').hidden=m==='notes';$('pEdit').hidden=m!=='mine';$('sCopy').hidden=m!=='songs';$('pbar').hidden=m==='notes';
+  $('pNotes').hidden=m!=='notes';$('pMine').hidden=m!=='mine';$('player').hidden=m==='notes';$('pEdit').hidden=m!=='mine';$('sCopy').hidden=m!=='songs';$('sDel').hidden=m!=='mine';$('pbar').hidden=m==='notes';
   $('app').classList.toggle('nobig',m!=='notes'&&!big);$('gearPop').hidden=true;$('gear').setAttribute('aria-expanded','false');
   $('panel').scrollTop=0;
   if(m==='notes')showNote();else if(m==='songs')loadSong(song);else myShow();
@@ -589,18 +608,34 @@ $('hear').addEventListener('click',()=>{const n=mode==='notes'?NOTES[cur]:seq[po
 $('myTs').addEventListener('change',()=>{stop();ts=curMy().ts=$('myTs').value;mySave();setSeq(seq);showBpm()});
 $('myBpm').addEventListener('input',()=>{const v=Math.round(+$('myBpm').value);if(v>=30&&v<=240){stop();bpm=curMy().bpm=v;mySave();showBpm();head(curMy().name)}});
 let deb;$('myNotes').addEventListener('input',()=>{clearTimeout(deb);deb=setTimeout(updMine,250)});
-document.addEventListener('keydown',e=>{if(e.target.closest('textarea,select,input')||!$('sheet').hidden||!$('msheet').hidden||!$('book').hidden)return;if(e.key==='ArrowLeft')step(-1);if(e.key==='ArrowRight')step(1)});
+document.addEventListener('keydown',e=>{if(e.target.closest('textarea,select,input')||!$('sheet').hidden||!$('msheet').hidden||!$('book').hidden||!$('cfm').hidden)return;if(e.key==='ArrowLeft')step(-1);if(e.key==='ArrowRight')step(1)});
 $('mySel').addEventListener('change',()=>{undo=[];myId=$('mySel').value;mySave();myShow()});
 $('myName').addEventListener('input',()=>{curMy().name=$('myName').value;mySave();$('sTitle').textContent=$('myName').value||'Untitled';const o=$('mySel').selectedOptions[0];if(o)o.textContent=$('myName').value||'Untitled'});
 $('myNew').addEventListener('click',()=>{addSong('My song '+(mine.length+1),'');$('myName').select()});
 let armT;
-$('myDel').addEventListener('click',()=>{
-  const b=$('myDel');
-  if(!b.dataset.arm){b.dataset.arm='1';b.textContent='Tap again';clearTimeout(armT);armT=setTimeout(disarm,3000);return}
-  mine=mine.filter(s=>s.id!==myId);
+let delId=null,delFrom=null;
+function askDelete(id){
+  const s=mine.find(x=>x.id===id);if(!s)return;
+  delId=id;delFrom=document.activeElement;stop();
+  $('cfTitle').textContent='Delete “'+(s.name||'Untitled')+'”?';
+  const n=parseMine(s.text||'').seq.filter(x=>x.n).length;
+  $('cfText').textContent=(n?'Its '+n+' note'+(n>1?'s':'')+' will be removed from this phone. ':'')+"This can't be undone.";
+  $('cfm').hidden=false;$('cfNo').focus();
+}
+function closeCfm(){$('cfm').hidden=true;delId=null;if(delFrom&&document.contains(delFrom))delFrom.focus()}
+$('cfNo').addEventListener('click',closeCfm);
+$('cfm').addEventListener('click',e=>{if(e.target===$('cfm'))closeCfm()});
+$('cfYes').addEventListener('click',()=>{
+  const id=delId;if(!id)return closeCfm();
+  mine=mine.filter(s=>s.id!==id);
   if(!mine.length)mine=[{id:'s'+Date.now().toString(36),name:'My song 1',text:''}];
-  myId=mine[0].id;mySave();myShow();
+  if(myId===id||!mine.some(s=>s.id===myId)){myId=mine[0].id;undo=[]}
+  mySave();$('cfm').hidden=true;delId=null;
+  if(!$('book').hidden)openBook();
+  if(mode==='mine')myShow();
 });
+$('myDel').addEventListener('click',()=>askDelete(myId));
+$('sDel').addEventListener('click',()=>askDelete(myId));
 
 /* ---- reading notes from a screenshot ---- */
 let tw=null,img=null,sel=null,drag=null,busy=false;
@@ -911,21 +946,22 @@ $('gear').addEventListener('click',()=>{const o=$('gearPop').hidden;$('gearPop')
 function openBook(){
   const cur=mode==='songs'?'b'+song:mode==='mine'?'m'+myId:'';
   const row=(attr,title,s,on)=>`<button class="bk" ${attr} aria-current="${on}"><b>${esc(title)}</b>${lvlHTML(level(s))}${s.some(x=>x.n)?`<span class="print">${printSVG(s,false)}</span>`:''}</button>`;
+  const mrow=s=>`<div class="bkrow">${row(`data-m="${esc(s.id)}"`,s.name||'Untitled',parseMine(s.text||'').seq,cur==='m'+s.id)}<button class="bkdel" data-del="${esc(s.id)}" aria-label="Delete ${esc(s.name||'Untitled')}"><svg class="ic" viewBox="0 0 24 24"><path d="M4 7h16"/><path d="M10 11v6M14 11v6"/><path d="M6 7l1 13h10l1-13"/><path d="M9 7V4h6v3"/></svg></button></div>`;
   $('bkList').innerHTML='<h3 class="h3">Practice songs</h3>'+SONGS.map((S,k)=>row(`data-b="${k}"`,S.t,S.s.split(' ').map(x=>{const[s,b]=x.split(':');return{n:BY[s],b:b?+b:1}}),cur==='b'+k)).join('')
-    +'<h3 class="h3">My songs</h3>'+mine.map(s=>row(`data-m="${esc(s.id)}"`,s.name||'Untitled',parseMine(s.text||'').seq,cur==='m'+s.id)).join('');
+    +'<h3 class="h3">My songs</h3>'+mine.map(mrow).join('');
   $('book').hidden=false;
 }
 const closeBook=()=>{$('book').hidden=true};
 $('bookBtn').addEventListener('click',openBook);
 $('bkClose').addEventListener('click',closeBook);
-$('book').addEventListener('click',e=>{if(e.target===$('book'))return closeBook();const b=e.target.closest('.bk');if(!b)return;closeBook();
+$('book').addEventListener('click',e=>{if(e.target===$('book'))return closeBook();const d=e.target.closest('.bkdel');if(d)return askDelete(d.dataset.del);const b=e.target.closest('.bk');if(!b)return;closeBook();
   if(b.dataset.b!=null){const k=+b.dataset.b;if(mode!=='songs'){song=k;setMode('songs')}else loadSong(k)}
   else{undo=[];myId=b.dataset.m;mySave();if(mode!=='mine')setMode('mine');else myShow()}});
 const toMine=()=>{closeBook();if(mode!=='mine')setMode('mine')};
 $('bkNew').addEventListener('click',()=>{toMine();undo=[];addSong('My song '+(mine.length+1),'')});
 $('bkShot').addEventListener('click',()=>{toMine();$('shot').click()});
 $('bkMid').addEventListener('click',()=>{toMine();$('mid').click()});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('book').hidden)closeBook()});
+document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(!$('cfm').hidden)closeCfm();else if(!$('book').hidden)closeBook()});
 
 myLoad();
 song=Math.min(SONGS.length-1,+(store.get('oc-song')||0)||0);
