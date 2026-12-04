@@ -215,7 +215,7 @@ details li{margin:6px 0}details ul{padding-left:18px;margin:6px 0 2px;font-size:
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="slateg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#68737f"/><stop offset=".55" stop-color="#4d5662"/><stop offset="1" stop-color="#3a424d"/></linearGradient><path id="ob" d="M245.8 18.8C245.5 16.6 244.6 15.8 243.7 15.1C242.8 14.3 244.7 13.2 240.5 14.2C236.3 15.2 225.7 19.3 218.7 21.2C211.7 23.2 207.4 24.8 198.6 26.1C189.9 27.4 179.3 28.7 166.1 29.0C152.9 29.3 134.6 28.7 119.5 27.9C104.3 27.1 84.9 25.2 75.4 24.2C65.9 23.3 67.6 22.5 62.3 22.3C57.0 22.1 47.7 22.7 43.5 23.1C39.2 23.5 39.7 23.6 36.8 24.7C33.9 25.9 30.0 27.0 26.2 29.8C22.5 32.5 17.0 37.6 14.2 41.3C11.3 45.0 10.0 48.1 8.9 52.0C7.9 55.8 8.1 61.2 8.1 64.4C8.1 67.5 8.2 68.2 9.1 70.8C9.9 73.5 11.4 77.5 13.0 80.4C14.6 83.3 16.0 85.4 18.6 88.3C21.2 91.1 24.9 94.7 28.6 97.7C32.3 100.7 38.5 102.9 40.8 106.1C43.0 109.2 41.3 113.8 42.1 116.4C42.8 119.1 43.7 120.3 45.2 121.8C46.6 123.3 47.9 124.5 50.7 125.4C53.5 126.4 59.6 126.7 61.8 127.2C64.0 127.7 63.6 127.6 64.0 128.5C64.5 129.3 64.7 128.7 64.7 132.2C64.7 135.7 63.9 145.6 64.2 149.3C64.5 153.0 65.4 153.1 66.3 154.2C67.3 155.4 68.2 155.9 69.8 156.4C71.4 157.0 71.8 157.3 75.9 157.6C80.1 157.8 90.9 158.3 94.7 158.0C98.5 157.8 97.5 157.0 98.6 156.1C99.6 155.3 100.1 156.4 101.1 152.7C102.0 149.1 102.9 139.4 104.2 134.3C105.5 129.2 107.2 125.9 109.0 122.4C110.8 118.8 112.5 116.1 115.1 113.1C117.7 110.0 119.2 107.8 124.4 104.3C129.6 100.7 139.6 95.4 146.2 92.0C152.9 88.6 150.2 89.1 164.3 83.7C178.4 78.3 219.1 64.0 230.7 59.6C242.4 55.3 233.0 59.0 234.3 57.6C235.7 56.1 237.2 54.2 238.7 51.2C240.2 48.2 242.1 43.3 243.3 39.5C244.5 35.7 245.3 31.8 245.7 28.4C246.2 25.0 246.2 21.0 245.8 18.8Z"/><clipPath id="obc"><use href="#ob"/></clipPath></defs></svg>
 <div class="app nobig" id="app">
-  <header class="top"><svg class="logo" viewBox="0 0 254 162" aria-hidden="true"><use href="#ob" fill="url(#slateg)" stroke="#8b97a7" stroke-width="5"/><circle cx="29.4" cy="72.8" r="10" fill="var(--nC)"/><circle cx="59" cy="72.3" r="12" fill="var(--nD)"/><circle cx="88" cy="64.5" r="11" fill="var(--nE)"/><circle cx="110.9" cy="46.9" r="11.5" fill="var(--nF)"/><circle cx="119.8" cy="86.3" r="10" fill="var(--nG)"/><circle cx="144.5" cy="67.7" r="10" fill="var(--nA)"/><circle cx="172.5" cy="60.9" r="10" fill="var(--nB)"/></svg><h1 class="wm">Ocarina <span>Hand Shapes</span></h1><span class="ver" title="App version">v18</span></header>
+  <header class="top"><svg class="logo" viewBox="0 0 254 162" aria-hidden="true"><use href="#ob" fill="url(#slateg)" stroke="#8b97a7" stroke-width="5"/><circle cx="29.4" cy="72.8" r="10" fill="var(--nC)"/><circle cx="59" cy="72.3" r="12" fill="var(--nD)"/><circle cx="88" cy="64.5" r="11" fill="var(--nE)"/><circle cx="110.9" cy="46.9" r="11.5" fill="var(--nF)"/><circle cx="119.8" cy="86.3" r="10" fill="var(--nG)"/><circle cx="144.5" cy="67.7" r="10" fill="var(--nA)"/><circle cx="172.5" cy="60.9" r="10" fill="var(--nB)"/></svg><h1 class="wm">Ocarina <span>Hand Shapes</span></h1><span class="ver" title="App version">v19</span></header>
 
   <section class="stage card" id="stage">
     <div class="srow">
@@ -927,7 +927,7 @@ $('msheet').addEventListener('click',e=>{if(e.target===$('msheet'))closeMidi()})
 /* ---- importing an audio recording (MP3, M4A, WAV…) ---- */
 // Finds the tune by following the strongest pitched line (harmonic sum + smooth path),
 // then cuts it into notes and fits them to a beat grid. Everything runs on the phone.
-const ASR=22050,AN=2048,AH=256,AFMIN=110,ANB=480,AMAX=300;
+const AMAX=300;
 let aJob=0;
 const yieldUI=()=>new Promise(r=>setTimeout(r,0));
 async function decodeAudio(buf){
@@ -945,34 +945,34 @@ async function decodeAudio(buf){
   for(let i=0;i<len;i++){const c0=Math.floor(i*st);let s=0,n=0;for(let k=0;k<w&&c0+k<ch[0].length;k++)for(const c of ch){s+=c[c0+k];n++}x[i]=n?s/n:0}
   return{x,dur,full:ab.duration};
 }
-function tuneFinder(x){
+/* ---- tune finder: audio -> notes. Follows the strongest pitched line, cuts it into notes, then reads the rhythm. ---- */
+const ASR=22050,AN=2048,AH=256,AFMIN=110,ANB=480;
+function tfFrames(x){
   const nf=Math.max(1,Math.floor((x.length-AN)/AH)+1),H=AN/2;
-  const re=new Float64Array(AN),im=new Float64Array(AN),mag=new Float64Array(H+1),L=new Float64Array(H+1);
+  const re=new Float64Array(AN),im=new Float64Array(AN),mag=new Float64Array(H+1),LG=new Float64Array(H+1);
   const win=new Float64Array(AN);for(let i=0;i<AN;i++)win[i]=.5-.5*Math.cos(2*Math.PI*i/(AN-1));
   const bits=Math.log2(AN),rev=new Uint16Array(AN);for(let i=0;i<AN;i++){let r=0;for(let k=0;k<bits;k++)r|=((i>>k)&1)<<(bits-1-k);rev[i]=r}
   const cs=new Float64Array(H),sn=new Float64Array(H);for(let k=0;k<H;k++){cs[k]=Math.cos(2*Math.PI*k/AN);sn[k]=Math.sin(2*Math.PI*k/AN)}
   const WT=new Float64Array(201);for(let i=0;i<=200;i++)WT[i]=Math.cos(Math.PI/2*(i-100)/100)**2;
-  const lo=Math.floor(100/ASR*AN),hi=Math.floor(5000/ASR*AN),thr=10**(-2),pk=[];
-  const rms=new Float32Array(nf);
-  // salience of every pitch (10-cent steps from 110 Hz) in frame t
+  const lo=Math.floor(100/ASR*AN),hi=Math.floor(5000/ASR*AN),pk=[],rms=new Float32Array(nf);
+  // strength of every pitch (10-cent steps from 110 Hz) in frame t: harmonic sum over the spectral peaks
   function row(t,S){
     S.fill(0);const o=t*AH;let e=0;
     for(let i=0;i<AN;i++){const v=(x[o+i]||0)*win[i];re[i]=v;im[i]=0;e+=v*v}
     rms[t]=Math.sqrt(e/AN);
-    for(let i=0;i<AN;i++){const j=rev[i];if(j>i){let q=re[i];re[i]=re[j];re[j]=q}}
+    for(let i=0;i<AN;i++){const j=rev[i];if(j>i){const q=re[i];re[i]=re[j];re[j]=q}}
     for(let size=2;size<=AN;size<<=1){const half=size>>1,step=AN/size;
       for(let i=0;i<AN;i+=size)for(let j=0,k=0;j<half;j++,k+=step){
         const a=i+j,b=a+half,tr=re[b]*cs[k]+im[b]*sn[k],ti=im[b]*cs[k]-re[b]*sn[k];
         re[b]=re[a]-tr;im[b]=im[a]-ti;re[a]+=tr;im[a]+=ti}}
     let mx=0;
-    for(let k=0;k<=H;k++){const m=Math.sqrt(re[k]*re[k]+im[k]*im[k]);mag[k]=m;L[k]=Math.log(m+1e-12)}
+    for(let k=0;k<=H;k++){const m=Math.sqrt(re[k]*re[k]+im[k]*im[k]);mag[k]=m;LG[k]=Math.log(m+1e-12)}
     for(let k=lo;k<hi;k++)if(mag[k]>mx)mx=mag[k];
     if(mx<=0)return 0;
-    pk.length=0;for(let k=lo+1;k<hi-1;k++){const m=mag[k];if(m>mag[k-1]&&m>=mag[k+1]&&m>mx*thr)pk.push(k)}
+    pk.length=0;for(let k=lo+1;k<hi-1;k++){const m=mag[k];if(m>mag[k-1]&&m>=mag[k+1]&&m>mx*1e-2)pk.push(k)}
     if(pk.length>40){pk.sort((a,b)=>mag[b]-mag[a]);pk.length=40}
-    let top=0;
     for(const k of pk){
-      const a=L[k-1],b=L[k],c=L[k+1],den=a-2*b+c,d=den?.5*(a-c)/den:0,f=(k+d)*ASR/AN;
+      const a=LG[k-1],b=LG[k],c=LG[k+1],den=a-2*b+c,d=den?.5*(a-c)/den:0,f=(k+d)*ASR/AN;
       let wgt=Math.exp(b-.25*(a-c)*d);
       for(let h=1;h<=8;h++,wgt*=.8){
         const f0=f/h;if(f0<AFMIN)break;if(f0>=AFMIN*16)continue;
@@ -980,16 +980,18 @@ function tuneFinder(x){
         for(let q=c0-10;q<=c0+10;q++){if(q<0||q>=ANB)continue;const dd=(q-cb)/10;if(dd<=-1||dd>=1)continue;S[q]+=wgt*WT[Math.round(dd*100)+100]}
       }
     }
-    for(let q=0;q<ANB;q++)if(S[q]>top)top=S[q];
+    let top=0;for(let q=0;q<ANB;q++)if(S[q]>top)top=S[q];
     return top;
   }
-  return{nf,row,rms};
+  // energy at chosen multiples of a pitch, from the frame just analysed
+  function parts(f0,ks){let s=0;for(const h of ks){const k=Math.round(h*f0*AN/ASR);if(k<1||k+1>=hi)continue;s+=Math.max(mag[k-1],mag[k],mag[k+1])}return s}
+  return{nf,row,rms,parts};
 }
-async function listenForTune(x,prog,alive){
-  const F=tuneFinder(x),nf=F.nf,S=new Float64Array(ANB);
-  // pass 1: smoothest strong path through the pitches
-  const lam=.004,J=.6,BP=new Uint16Array(nf*ANB);
-  let D=new Float64Array(ANB);const V=new Float64Array(ANB),A=new Int32Array(ANB);
+async function tfListen(x,prog,Y){
+  prog=prog||(()=>{});Y=Y||(()=>true);
+  const F=tfFrames(x),nf=F.nf,S=new Float64Array(ANB),BP=new Uint16Array(nf*ANB);
+  // pass 1: the smoothest strong path through the pitches (small steps are cheap, big leaps cost a fixed amount)
+  const lam=.004,J=.9,D=new Float64Array(ANB),V=new Float64Array(ANB),A=new Int32Array(ANB);
   {const m=F.row(0,S)+1e-12;for(let b=0;b<ANB;b++)D[b]=S[b]/m}
   for(let t=1;t<nf;t++){
     const m=F.row(t,S)+1e-12,o=t*ANB;
@@ -998,23 +1000,27 @@ async function listenForTune(x,prog,alive){
     for(let b=ANB-2;b>=0;b--)if(V[b+1]-lam>V[b]){V[b]=V[b+1]-lam;A[b]=A[b+1]}
     let g=0;for(let b=1;b<ANB;b++)if(D[b]>D[g])g=b;const gv=D[g]-J;
     for(let b=0;b<ANB;b++){if(gv>V[b]){V[b]=gv;A[b]=g}BP[o+b]=A[b];D[b]=V[b]+S[b]/m}
-    if(t%120===0){prog(t/nf*.6);await yieldUI();if(!alive())return null}
+    if(t%120===0){prog(t/nf*.6);if(!(await Y()))return null}
   }
   const path=new Int32Array(nf);{let g=0;for(let b=1;b<ANB;b++)if(D[b]>D[g])g=b;path[nf-1]=g}
   for(let t=nf-1;t>0;t--)path[t-1]=BP[t*ANB+path[t]];
-  // pass 2: read the path's pitch, strength and loudness
-  const midi=new Float64Array(nf),sal=new Float64Array(nf),envr=new Float64Array(nf);
+  // pass 2: along the path, read pitch, strength, harmonic energy and the strength of nearby octave candidates
+  const OFF=[0,120,190,-120],k={midi:new Float64Array(nf),sal:new Float64Array(nf),envr:new Float64Array(nf),hE:new Float64Array(nf),
+    alt:OFF.map(()=>new Float64Array(nf)),hodd:new Float64Array(nf),hev:new Float64Array(nf),hn3:new Float64Array(nf),h3:new Float64Array(nf),rms:F.rms};
   for(let t=0;t<nf;t++){
-    F.row(t,S);const b=path[t];sal[t]=S[b];
+    F.row(t,S);const b=path[t];k.sal[t]=S[b];
     let d=0;if(b>0&&b<ANB-1){const a=S[b-1],c=S[b+1],den=a-2*S[b]+c;d=den?.5*(a-c)/den:0}
-    midi[t]=45+(b+d)/10;
-    let e=0;for(let q=Math.max(0,b-6);q<=Math.min(ANB-1,b+6);q++)if(S[q]>e)e=S[q];envr[t]=e;
-    if(t%150===0){prog(.6+t/nf*.35);await yieldUI();if(!alive())return null}
+    k.midi[t]=45+(b+d)/10;
+    let e=0;for(let q=Math.max(0,b-6);q<=Math.min(ANB-1,b+6);q++)if(S[q]>e)e=S[q];k.envr[t]=e;
+    const f=AFMIN*2**((b+d)/120);
+    k.hE[t]=F.parts(f,[1,2,3,4,5,6,7,8,9,10]);k.hodd[t]=F.parts(f,[1,3,5]);k.hev[t]=F.parts(f,[2,4,6]);k.hn3[t]=F.parts(f,[1,2,4,5]);k.h3[t]=F.parts(f,[3,6]);
+    OFF.forEach((o,j)=>{const c=b+o;let v=0;if(c>=0&&c<ANB)for(let q=Math.max(0,c-3);q<=Math.min(ANB-1,c+3);q++)if(S[q]>v)v=S[q];k.alt[j][t]=v});
+    if(t%150===0){prog(.6+t/nf*.35);if(!(await Y()))return null}
   }
-  return audioNotes(midi,sal,envr,F.rms);
+  return tfNotes(k);
 }
-function audioNotes(midi,sal,envr,rms){
-  const nf=midi.length,dt=AH/ASR;let rmax=0;for(const r of rms)if(r>rmax)rmax=r;
+function tfNotes(k){
+  const{midi,sal,envr,rms,hE,alt}=k,nf=midi.length,dt=AH/ASR;let rmax=0;for(const r of rms)if(r>rmax)rmax=r;
   const voiced=Array.from(rms,r=>r>rmax*10**(-35/20));
   // recordings are often a little sharp or flat: find the offset and remove it
   let sx=0,sy=0;for(let t=0;t<nf;t++)if(voiced[t]){const f=midi[t]-Math.round(midi[t]);sx+=sal[t]*Math.cos(2*Math.PI*f);sy+=sal[t]*Math.sin(2*Math.PI*f)}
@@ -1037,18 +1043,32 @@ function audioNotes(midi,sal,envr,rms){
     }
     for(let r=1;r<runs.length;)if(runs[r][2]===runs[r-1][2]){runs[r-1][1]=runs[r][1];runs.splice(r,1)}else r++;
   }
-  // a dip in loudness inside one pitch means the note was played again
-  const env=new Float64Array(nf);for(let i=0;i<nf;i++){let s=0;for(let k=i-2;k<=i+2;k++)if(k>=0&&k<nf)s+=envr[k];env[i]=s/5}
-  const W=Math.floor(.15/dt),G=Math.floor(.1/dt);let out=[];
+  const env=new Float64Array(nf);for(let i=0;i<nf;i++){let s=0;for(let j=i-2;j<=i+2;j++)if(j>=0&&j<nf)s+=envr[j];env[i]=s/5}
+  const W=Math.floor(.15/dt),G=Math.floor(.1/dt),HON=.6;
+  let hmax=0;for(const v of hE)if(v>hmax)hmax=v;
+  const lh=Array.from(hE,v=>Math.log(v+1e-3*hmax+1e-12));
+  // how sharply this pitch's harmonics rose just now (a note played again)
+  const hon=t=>{if(t<1||t>=nf)return 0;let m=Infinity;for(let j=1;j<=4;j++)if(t-j>=0&&lh[t-j]<m)m=lh[t-j];return lh[t]-m};
+  let out=[];
   for(const[a,b,p]of runs){
     if(p<0)continue;const cuts=[a];
     for(let t=a+2;t<b-2;t++){
       if(!(env[t]<env[t-1]&&env[t]<=env[t+1]))continue;
-      let Lm=0,Rm=0;for(let k=Math.max(a,t-W);k<t;k++)if(env[k]>Lm)Lm=env[k];for(let k=t+1;k<=Math.min(b,t+W)&&k<nf;k++)if(env[k]>Rm)Rm=env[k];
+      let Lm=0,Rm=0;for(let j=Math.max(a,t-W);j<t;j++)if(env[j]>Lm)Lm=env[j];for(let j=t+1;j<=Math.min(b,t+W)&&j<nf;j++)if(env[j]>Rm)Rm=env[j];
       if(env[t]<.45*Math.min(Lm,Rm)&&t-cuts[cuts.length-1]>=G&&b-t>=G)cuts.push(t);
     }
+    for(let t=a+4;t<b-2;t++){
+      const r0=hon(t);if(r0<HON||r0<hon(t-1)||r0<hon(t+1))continue;
+      let near=false;for(const c of cuts)if(Math.abs(c-t)<G)near=true;if(near||b-t<G)continue;
+      cuts.push(t);cuts.sort((x,y)=>x-y);
+    }
     cuts.push(b);
-    for(let u=0;u+1<cuts.length;u++){let s=0;for(let k=cuts[u];k<cuts[u+1];k++)s+=sal[k];out.push({s:cuts[u]*dt,e:cuts[u+1]*dt,n:p,v:s/(cuts[u+1]-cuts[u])})}
+    for(let u=0;u+1<cuts.length;u++){
+      const c0=cuts[u],c1=cuts[u+1];let s=0,o=0,e=0,a3=0,m3=0;
+      for(let j=c0;j<c1;j++){s+=sal[j];o+=k.hodd[j];e+=k.hev[j];a3+=k.hn3[j];m3+=k.h3[j]}
+      const sc=alt.map(Q=>{let z=0;for(let j=c0;j<c1;j++)z+=Q[j];return z});
+      out.push({s:c0*dt,e:c1*dt,n:p,v:s/(c1-c0),sc,r2:e>0?o/e:9,r3:m3>0?a3/m3:9,rep:u>0,n0:p});
+    }
   }
   // drop quiet bits: backing chords in the gaps and between phrases
   if(out.length){
@@ -1056,42 +1076,47 @@ function audioNotes(midi,sal,envr,rms){
     let mi=cw.findIndex(v=>v>=c/2);if(mi<0)mi=o.length-1;const med=out[o[mi]].v;
     out=out.filter((x,i)=>{if(x.v<.6*med)return false;const nb=[out[i-1],out[i+1]].filter(Boolean).map(y=>y.v);return!(x.e-x.s<.16&&nb.length&&x.v<.8*Math.max(...nb))});
   }
-  return{notes:out,tune};
+  const cost=(i,n)=>[out[i-1],out[i+1]].filter(Boolean).reduce((a,y)=>a+Math.abs(n-y.n),0);
+  // a single note an octave away from both neighbours is usually the wrong octave
+  if(out.length>2)for(let i=0;i<out.length;i++){const x=out[i];
+    for(const[o,j]of[[-12,3],[12,1]])if(cost(i,x.n+o)+12<=cost(i,x.n)&&x.sc[j]>=.8*x.sc[0]){x.n+=o;break}}
+  // a pitch that is really an undertone has silent odd overtones (an octave too low) or silent non-triple ones (a twelfth too low)
+  for(let i=0;i<out.length;i++){const x=out[i],ok=(o,j)=>cost(i,x.n+o)<=cost(i,x.n)&&x.sc[j]>=.3*x.sc[0];
+    if(x.r3<1.8&&ok(19,2))x.n+=19;else if(x.r2<.85&&ok(12,1))x.n+=12}
+  // pieces of one long note split by a passing backing sound and then corrected back: join them
+  for(let i=1;i<out.length;){const a=out[i-1],b=out[i],tb=Math.round(b.s/dt);
+    if(a.n===b.n&&!b.rep&&b.s-a.e<.035&&a.n0!==b.n0&&hon(tb)<HON*.6&&hon(tb+1)<HON*.6){a.v=(a.v*(a.e-a.s)+b.v*(b.e-b.s))/(b.e-a.s);a.e=b.e;out.splice(i,1)}else i++}
+  return{notes:out.map(x=>({s:x.s,e:x.e,n:x.n,v:x.v})),tune};
 }
-// beat grid that can speed up and slow down with the player
-function audioBeats(notes,dur){
-  const FR=100,n=Math.floor(dur*FR)+FR,O=new Float64Array(n);
-  for(const x of notes){const i=Math.floor(x.s*FR),w=Math.sqrt(Math.min(1,x.e-x.s));for(let k=-6;k<=6;k++)if(i+k>=0&&i+k<n)O[i+k]+=w*Math.exp(-.5*(k/2.5)**2)}
-  let mean=0;for(const v of O)mean+=v;mean/=n;const Z=Array.from(O,v=>v-mean),ML=Math.min(n,540),ac=new Float64Array(ML);
-  for(let l=0;l<ML;l++){let s=0;for(let i=0;i+l<n;i++)s+=Z[i]*Z[i+l];ac[l]=s}
-  const a0=ac[0]||1;for(let l=0;l<ML;l++)ac[l]/=a0;
-  const at=v=>{if(v>=ML-1)return 0;const i=Math.floor(v),f=v-i;return ac[i]*(1-f)+ac[i+1]*f};
-  let best=-Infinity,bpm=100;
-  for(let b=48;b<=200;b+=.5){const T=60/b*FR;let sc=.5*at(T/2);for(let k=1;k<=4;k++)if(k*T<ML)sc+=at(k*T)/k;const v=sc*Math.exp(-.5*(Math.log2(b/100)/.9)**2);if(v>best){best=v;bpm=b}}
-  const T=60/bpm*FR;let sd=0;for(const v of O)sd+=(v-mean)**2;sd=Math.sqrt(sd/n)+1e-9;
-  const On=Array.from(O,v=>v/sd),C=On.slice(),B=new Int32Array(n).fill(-1),lo=Math.round(T/2),hi=Math.round(2*T);
-  for(let t=0;t<n;t++){const a=Math.max(0,t-hi),b=t-lo;if(b<=a)continue;let bj=-1,bv=-Infinity;for(let p=a;p<b;p++){const v=C[p]-8*Math.log((t-p)/T)**2;if(v>bv){bv=v;bj=p}}C[t]=On[t]+bv;B[t]=bj}
-  const st=Math.max(0,n-Math.floor(T)-FR);let t=st;for(let i=st;i<n;i++)if(C[i]>C[t])t=i;
-  const bt=[t];while(B[bt[bt.length-1]]>=0)bt.push(B[bt[bt.length-1]]);bt.reverse();
-  return{bpm,beats:bt.map(v=>v/FR)};
-}
-function audioToSong(notes,dur){
-  const{bpm,beats:bt}=audioBeats(notes,dur),T=60/bpm;
-  const toB=t=>{if(bt.length<2)return t/T;if(t<=bt[0])return(t-bt[0])/T;const z=bt.length-1;if(t>=bt[z])return z+(t-bt[z])/(bt[z]-bt[z-1]);let k=0;while(k<z-1&&bt[k+1]<=t)k++;return k+(t-bt[k])/(bt[k+1]-bt[k])};
-  // round to half beats when close, quarter beats otherwise, triplets only when they clearly fit
-  const qa=b=>{const h=Math.round(b*2)/2,a=Math.round(b*4)/4,c=Math.round(b*3)/3;if(Math.abs(h-b)<=.15)return h;if(Math.abs(c-b)<.5*Math.abs(a-b))return c;return a};
-  let ev=notes.map(x=>({n:x.n,s:qa(toB(x.s)),e:qa(toB(x.e))}));
-  const off=ev.length?ev[0].s:0;ev=ev.map(x=>({n:x.n,s:x.s-off,e:Math.max(x.e-off,x.s-off+.25)}));
-  // one note at a time
-  ev=ev.filter((x,i)=>!i||x.s>ev[i-1].s+1e-6);
-  // average speed of the player's beats
-  let tempo=bt.length>2?60*(bt.length-1)/(bt[bt.length-1]-bt[0]):bpm;
-  // mostly half-beat notes means the beat is really twice as fast
-  const len=ev.map((x,i)=>i+1<ev.length?ev[i+1].s-x.s:x.e-x.s);
-  if(len.filter(v=>v<=.5+1e-6).length>len.length/2&&tempo*2<=220){tempo*=2;ev=ev.map(x=>({n:x.n,s:x.s*2,e:x.e*2}))}
-  const tpb=480;
-  return{M:{tpb,bpm:Math.max(30,Math.min(240,Math.round(tempo))),ts:{num:4,den:4},tracks:[],prog:[]},
-    notes:ev.map(x=>({n:x.n,s:Math.round(x.s*tpb),e:Math.round(x.e*tpb)}))};
+// rhythm reader: picks note lengths and a slowly drifting tempo together
+const TFV=[[1,0],[.5,.35],[2,.5],[1.5,1.1],[.25,1.4],[3,1.2],[4,1.3],[.75,1.5],[1/3,2.2],[2/3,2.4],[2.5,2.2],[6,2.4],[1.25,2.6],[1.75,2.6],[3.5,2.6],[5,2.8],[8,2.8]];
+function tfSong(notes){
+  const n=notes.length;if(!n)return{bpm:100,ev:[]};
+  const NS=90,Tmin=.25,Tmax=1.3,Ts=[];for(let i=0;i<NS;i++)Ts.push(Tmin*(Tmax/Tmin)**(i/(NS-1)));
+  const lT=Ts.map(Math.log);
+  const ioi=[];for(let i=0;i+1<n;i++)ioi.push(Math.max(.05,notes[i+1].s-notes[i].s));
+  if(!ioi.length)return{bpm:100,ev:[{n:notes[0].n,s:0,e:Math.max(.25,Math.round((notes[0].e-notes[0].s)/.6*4)/4)}]};
+  const sig=x=>Math.sqrt(.09**2+(.025/x)**2);
+  const pick=(x,s)=>{const lx=Math.log(x),sg=sig(x);let bc=Infinity,bd=1;for(const[d,pr]of TFV){const z=(lx-Math.log(d)-lT[s])/sg,c=.5*z*z+pr;if(c<bc){bc=c;bd=d}}return[bc,bd]};
+  let cost=Ts.map(T=>.5*Math.log2(60/T/100)**2);
+  const back=[],ch=[];
+  for(let i=0;i<ioi.length;i++){
+    const x=ioi[i],obs=[],dd=[];for(let s=0;s<NS;s++){const[c,d]=pick(x,s);obs.push(c);dd.push(d)}
+    const st=.05*Math.sqrt(Math.max(.3,x)/.6),nc=new Array(NS),bk=new Int16Array(NS);
+    for(let s=0;s<NS;s++){let bc=Infinity,bj=0;for(let p=0;p<NS;p++){const z=(lT[s]-lT[p])/st,c=cost[p]+.5*z*z;if(c<bc){bc=c;bj=p}}nc[s]=bc+obs[s];bk[s]=bj}
+    cost=nc;back.push(bk);ch.push(dd);
+  }
+  let s=0;for(let j=1;j<NS;j++)if(cost[j]<cost[s])s=j;
+  const sts=new Array(ioi.length);for(let i=ioi.length-1;i>=0;i--){sts[i]=s;s=back[i][s]}
+  const dur=ioi.map((x,i)=>ch[i][sts[i]]),ev=[];let pos=0;
+  for(let i=0;i<n;i++){
+    const T=Ts[sts[Math.min(i,sts.length-1)]],len=(notes[i].e-notes[i].s)/T;
+    const step=i<dur.length?dur[i]:Math.max(.25,Math.round(len*2)/2);
+    let l=Math.round(len*4)/4;l=Math.max(.25,Math.min(step,l));
+    ev.push({n:notes[i].n,s:pos,e:pos+(i<dur.length?(step-l<.5?step:l):step)});pos+=step;
+  }
+  const span=notes[n-1].s-notes[0].s,beats=ev[n-1].s;
+  return{bpm:Math.max(30,Math.min(240,Math.round(beats>0&&span>0?60*beats/span:60/Ts[sts[0]]))),ev};
 }
 async function openAudio(file){
   if(!file)return;
@@ -1102,13 +1127,14 @@ async function openAudio(file){
     let A;
     try{A=await decodeAudio(await file.arrayBuffer())}catch(e){if(alive())$('mInfo').textContent="That file couldn't be opened as audio. Try an MP3, M4A or WAV file.";return}
     if(!alive())return;
-    const r=await listenForTune(A.x,p=>{if(alive())$('mInfo').textContent='Listening for the tune… '+Math.round(p*100)+'%'},alive);
+    const r=await tfListen(A.x,p=>{if(alive())$('mInfo').textContent='Listening for the tune… '+Math.round(p*100)+'%'},async()=>{await yieldUI();return alive()});
     if(!r||!alive())return;
     if(r.notes.length<2)throw new Error('no tune');
-    const song=audioToSong(r.notes,A.dur);
-    window.ocLastAudio={found:r.notes,tune:r.tune,bpm:song.M.bpm,notes:song.notes};
-    MM=song.M;
-    const ns=song.notes,lo=Math.min(...ns.map(n=>n.n)),hi=Math.max(...ns.map(n=>n.n));
+    const song=tfSong(r.notes),tpb=480;
+    MM={tpb,bpm:song.bpm,ts:{num:4,den:4},tracks:[],prog:[]};
+    const ns=song.ev.map(x=>({n:x.n,s:Math.round(x.s*tpb),e:Math.round(x.e*tpb)}));
+    window.ocLastAudio={found:r.notes,tune:r.tune,bpm:song.bpm,notes:ns};
+    const lo=Math.min(...ns.map(n=>n.n)),hi=Math.max(...ns.map(n=>n.n));
     mParts=[{name:'Tune',inst:'',notes:ns,lo,hi,score:0,ch:0,track:0}];
     mName=file.name.replace(/\.[a-z0-9]{2,5}$/i,'').replace(/[_]+/g,' ').trim().slice(0,40)||'Audio song';
     $('mInfo').textContent=file.name+' · about '+MM.bpm+' BPM'+(A.full>A.dur+1?' · first '+Math.round(AMAX/60)+' minutes used':'');
